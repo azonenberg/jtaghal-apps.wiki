@@ -42,6 +42,40 @@ Make a note of the serial number and API for each device; this information is ne
 
 ## Logging
 
+jtagd uses liblogtools for printing debug and status messages. All of the arguments in this section are standard logtools arguments.
+
+There are five possible verbosity levels: error, warning, notice, verbose, and debug. The default level is "notice".
+
+### -q, --quiet
+
+Decreases logging level. Can be specified once to reduce log level to "warnings", or twice to reduce log level to "errors only". Errors cannot be hidden.
+
+### --verbose
+
+Increases logging level to "verbose".
+
+### --debug
+
+Increases logging level to "debug".
+
+### -l, --logfile _filename_
+
+Records a copy of all log messages to _filename_.
+
+### -L, --logfile-lines _filename_
+
+Same as --logfile, but output is line buffered.
+
+### --trace _class_
+
+Enables extremely verbose debug trace output for _class_. Requires ``--debug``.
+
+Example: ``--debug --trace ARMDebugMemAccessPort``.
+
+### --stdout-only
+
+Makes all console logging go to stdout, regardless of severity. (By default, error/warning messages go to stderr while notice/verbose/debug/trace messages go to stdout).
+
 ## Device selection
 
 ### --api
@@ -66,7 +100,7 @@ Legal values:
 
   Example devices: Amontec JTAGkey, Bus Blaster with jtagkey-compatible buffer
 
-* ``hs1`` (GPIOL3 as active-high output enable)
+* ``hs1`` (GPIOL3 is active-high output enable)
 
   Example devices: Digilent JTAG-HS1, Digilent JTAG-SMT2, azonenberg usb-jtag-mini
 
