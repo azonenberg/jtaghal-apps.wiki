@@ -42,7 +42,7 @@ Make a note of the serial number and API for each device; this information is ne
 
 ## Logging
 
-jtagd uses liblogtools for printing debug and status messages. Please see the [https://github.com/azonenberg/logtools/wiki/Arguments](logtools wiki page) for the arguments used to configure logging verbosity.
+jtagd uses liblogtools for printing debug and status messages. Please see the [logtools wiki page](https://github.com/azonenberg/logtools/wiki/Arguments) for the arguments used to configure logging verbosity.
 
 ## Device selection
 
