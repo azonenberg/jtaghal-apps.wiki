@@ -54,6 +54,22 @@ This (required) argument specifies the serial number of the JTAG adapter to use.
 
 For the FTDI API, if the device is based on a chipset with multiple channels (for example FT2232H), append ``A`` to the serial number to select the first channel, a ``B`` to select the second, and so on.
 
+Note that some poorly designed FTDI adapters do not have a serial number EEPROM, or did not program it. Pass an empty string as the serial number to select these devices (``--serial ""`` if only one channel, or ``--serial A`` to select the first channel of a multichannel device, etc). If multiple FTDI adapters with no serial number are present, which one jtagd connects to is undefined.
+
+### --ftdi_layout
+
+This argument specifies the pin configuration for adapters based on the FTDI chipset. It is required when passing ``--api ftdi`` and is ignored for other APIs.
+
+Legal values:
+
+* ``jtagkey`` (GPIOL0 is active-low output enable, GPIOH0 is (unimplemented) TRST_N, GPIOH2 is (unimplemented) active-low output enable for TRST_N)
+
+  Example devices: Amontec JTAGkey, Bus Blaster with jtagkey-compatible buffer
+
+* ``hs1`` (GPIOL3 as active-high output enable)
+
+  Example devices: Digilent JTAG-HS1, Digilent JTAG-SMT2, azonenberg usb-jtag-mini
+
 ## Network configuration
 
 ### --port
@@ -71,6 +87,12 @@ Prints a help message and exits.
 ### --list
 
 Prints a list of supported adapters and exits. (See the "usage" section above).
+
+# Common problems
+
+If ``jtagd --list`` gives permission errors, chown the /dev/bus/usb files for your JTAG adapter to be read/write for your user. It may be helpful to create a udev rule to do this automatically.
+
+If an FTDI adapter cannot be opened or does not show up in the list, try running ``rmmod ftdi_sio`` to disconnect the default USB-UART driver so that libusb can connect to it.
 
 # Protocol
 
